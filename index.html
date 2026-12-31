@@ -131,6 +131,13 @@ h2{font-size:clamp(2.6rem,6vw,4.8rem)!important}h2 .grad{font-style:italic;color
 @media(max-width:900px){.hero figure{max-width:320px!important}}
 #education .bento{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border:0!important;padding:0!important;margin:0!important}
 #education .card{border-top:3px solid #c81e2b}#education .card::before{display:none!important}
+#detail{width:auto!important;max-width:1100px!important;max-height:none!important;overflow:visible!important;margin:0 auto;padding:56px 5% 90px!important}
+#detail[hidden]{display:none}
+#dbody>p{max-width:62ch;font-size:1.2rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin:32px 0}
+.cards section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;border-top:3px solid var(--a)}
+.cards .wide{grid-column:1/-1}
+.cards h4{margin:0 0 10px!important}.cards ul{margin:0 0 0 18px}
 </style>
 </head>
 <body>
@@ -167,7 +174,7 @@ document.querySelectorAll("#athletixs .card,#work .card").forEach(c=>{
 const title=c.querySelector("h3").textContent,d=info[title];if(!d)return;
 const add=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
 const open=()=>{const box=document.getElementById("dbody");box.textContent="";add("h2",title,box).style.margin="20px 0 12px";add("p",d[0],box);
-Object.entries(d[1]).forEach(([h,list])=>{add("h4",h,box);const u=add("ul","",box);list.forEach(t=>add("li",t,u))});
+const grid=add("div","",box);grid.className="cards";Object.entries(d[1]).forEach(([h,list])=>{const sec=add("section","",grid);add("h4",h,sec);if(list.length===1){sec.className="wide";add("p",list[0],sec)}else{const u=add("ul","",sec);list.forEach(t=>add("li",t,u))}});
 c.querySelectorAll(".frame,.tags,a.link").forEach(n=>box.append(n.cloneNode(true)));if(title==="Athletixs")box.append(document.getElementById("bracket").content.cloneNode(true));if(title==="Shree Gajanan Engineering Works")box.append(document.getElementById("sge").content.cloneNode(true))};
 const b=add("button","View details →",c);b.style.cssText="display:block;margin-top:18px";
 const id="project-"+title.toLowerCase().replace(/[^a-z0-9]+/g,"-");pages[id]=open;
